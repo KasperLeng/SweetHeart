@@ -1525,7 +1525,7 @@ img.real {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 22px;
+  padding: 10px;
   animation: fadeIn 0.2s ease;
 }
 .video-modal-inner {
@@ -1565,9 +1565,9 @@ img.real {
 }
 .video-modal-inner video {
   width: 100%;
-  aspect-ratio: 3/4;
-  max-height: 52dvh;
-  object-fit: cover;
+  height: auto;
+  max-height: 72dvh;
+  object-fit: contain;
   background: #1c0d14;
   display: block;
 }

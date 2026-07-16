@@ -15,8 +15,8 @@ public/girls/<女生id>/
 | yuqing    | 雨晴     | Vancouver |
 | lemon     | Lemon 柠檬 | Toronto |
 | mengmeng  | 梦梦     | Calgary   |
-| emily     | Emily    | Vancouver |
-| sophia    | Sophia   | Vancouver |
+| xinyu     | 欣雨     | Vancouver |
+| wangjing  | 王静     | Vancouver |
 | chloe     | Chloe    | Vancouver |
 | isabella  | Isabella | Toronto   |
 | mia       | Mia      | Toronto   |
@@ -41,13 +41,13 @@ public/girls/<女生id>/
 每人公开照片张数（photoN.jpg 编号到几）：
 
 - 6 张：isabella、natalie、victoria
-- 5 张：emily、sophia、ava、lily、camille
+- 5 张：xinyu、wangjing、ava、lily、camille
 - 4 张：chloe、mia、grace、zoe、lemon、mengmeng
 - 2 张：yuqing（已放入）
 
 秘密视频个数（videoN.mp4）：
 
-- 2 个：emily、sophia、isabella、ava、lily、natalie、victoria
+- 2 个：xinyu、wangjing、isabella、ava、lily、natalie、victoria
 - 1 个：chloe、mia、grace、zoe、camille、lemon、mengmeng
 - 0 个：yuqing（没有秘密视频的女生，该板块自动隐藏；想加就放 video1.mp4 并告诉我）
 
