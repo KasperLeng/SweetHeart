@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell($ids = 'emily','sophia','chloe','isabella','mia','ava','lily','grace','zoe','natalie','camille','victoria'; foreach \\($id in $ids\\) { New-Item -ItemType Directory -Force \"public\\\\girls\\\\$id\" | Out-Null }; Get-ChildItem public\\\\girls | Select-Object -ExpandProperty Name)"
+    ]
+  }
+}
