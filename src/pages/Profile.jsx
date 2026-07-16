@@ -27,12 +27,17 @@ export default function Profile() {
   const girl = getGirl(id);
   const [modal, setModal] = useState(null); // 'gallery' | 'videos' | null
   const [showVerified, setShowVerified] = useState(false);
+  const [viewer, setViewer] = useState(null); // { files: string[], index: number } | null
 
   if (!girl) return null;
 
   const name = lang === 'en' ? girl.name : girl.nameZh;
   const galleryOpen = unlocked[`${girl.id}:gallery`];
   const videosOpen = unlocked[`${girl.id}:videos`];
+
+  // The avatar is shown as the first photo of the public album
+  const publicFiles = ['avatar.jpg', ...Array.from({ length: girl.publicPhotos }, (_, i) => `photo${i + 1}.jpg`)];
+  const lockedFiles = Array.from({ length: girl.lockedPhotos }, (_, i) => `locked${i + 1}.jpg`);
 
   const sayHi = () => {
     ensureThread(girl.id);
@@ -101,14 +106,19 @@ export default function Profile() {
           <h3>
             <CameraIcon size={17} color="#c2857a" /> {t('publicPhotos')}
             <span className="sec-count">
-              {girl.publicPhotos} {t('photos')}
+              {publicFiles.length} {t('photos')}
             </span>
           </h3>
           <div className="photo-grid">
-            {Array.from({ length: girl.publicPhotos }, (_, i) => (
-              <div key={i} className="photo-cell" style={{ aspectRatio: PHOTO_RATIOS[i % PHOTO_RATIOS.length] }}>
-                <GirlPhoto girl={girl} file={`photo${i + 1}.jpg`} initialSize={26} />
-              </div>
+            {publicFiles.map((file, i) => (
+              <button
+                key={file}
+                className="photo-cell"
+                style={{ aspectRatio: PHOTO_RATIOS[i % PHOTO_RATIOS.length] }}
+                onClick={() => setViewer({ files: publicFiles, index: i })}
+              >
+                <GirlPhoto girl={girl} file={file} initialSize={26} />
+              </button>
             ))}
           </div>
         </section>
@@ -136,16 +146,26 @@ export default function Profile() {
             )}
           </div>
           <div className="locked-grid">
-            {Array.from({ length: girl.lockedPhotos }, (_, i) => (
-              <div key={i} className={`locked-cell ${galleryOpen ? 'reveal' : 'is-locked'}`}>
-                <GirlPhoto girl={girl} file={`locked${i + 1}.jpg`} initialSize={30} />
+            {lockedFiles.map((file, i) => (
+              <button
+                key={file}
+                className={`locked-cell ${galleryOpen ? 'reveal' : 'is-locked'}`}
+                onClick={() => galleryOpen && setViewer({ files: lockedFiles, index: i })}
+              >
+                <GirlPhoto girl={girl} file={file} initialSize={30} />
                 {!galleryOpen && (
-                  <button className="locked-veil" onClick={() => setModal('gallery')}>
+                  <span
+                    className="locked-veil"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setModal('gallery');
+                    }}
+                  >
                     <LockIcon size={22} color="#fff" />
                     <span className="veil-label">{t('locked')}</span>
-                  </button>
+                  </span>
                 )}
-              </div>
+              </button>
             ))}
           </div>
         </div>
@@ -216,6 +236,54 @@ export default function Profile() {
 
       {modal && <UnlockModal girl={girl} type={modal} onClose={() => setModal(null)} />}
       {showVerified && <VerifiedVideoModal girl={girl} onClose={() => setShowVerified(false)} />}
+      {viewer && <Lightbox girl={girl} viewer={viewer} setViewer={setViewer} />}
+    </div>
+  );
+}
+
+// Fullscreen photo viewer with prev/next, counter and swipe support
+function Lightbox({ girl, viewer, setViewer }) {
+  const { files, index } = viewer;
+  const touchX = React.useRef(null);
+
+  const go = (dir) => {
+    const next = (index + dir + files.length) % files.length;
+    setViewer({ files, index: next });
+  };
+
+  return (
+    <div className="lightbox" onClick={() => setViewer(null)}>
+      <div className="lb-head" onClick={(e) => e.stopPropagation()}>
+        <span className="lb-count">
+          {index + 1} / {files.length}
+        </span>
+        <button className="lb-close" onClick={() => setViewer(null)}>
+          ✕
+        </button>
+      </div>
+      <div
+        className="lb-body"
+        onClick={(e) => e.stopPropagation()}
+        onTouchStart={(e) => (touchX.current = e.touches[0].clientX)}
+        onTouchEnd={(e) => {
+          if (touchX.current === null) return;
+          const dx = e.changedTouches[0].clientX - touchX.current;
+          if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1);
+          touchX.current = null;
+        }}
+      >
+        <GirlPhoto key={files[index]} girl={girl} file={files[index]} initialSize={64} />
+        {files.length > 1 && (
+          <>
+            <button className="lb-nav prev" onClick={() => go(-1)}>
+              <BackIcon color="#fff" />
+            </button>
+            <button className="lb-nav next" onClick={() => go(1)}>
+              <BackIcon color="#fff" />
+            </button>
+          </>
+        )}
+      </div>
     </div>
   );
 }
