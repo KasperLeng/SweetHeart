@@ -1,6 +1,7 @@
 import React, { createContext, useCallback, useContext, useMemo, useRef, useState } from 'react';
 import { initialThreads } from '../data/chats.js';
 import { getGirl } from '../data/girls.js';
+import { matchQA } from '../data/qa.js';
 
 const ChatContext = createContext(null);
 
@@ -39,12 +40,22 @@ export function ChatProvider({ children }) {
     setTimeout(() => setTypingFor(girlId), delay);
     setTimeout(() => {
       setTypingFor((cur) => (cur === girlId ? null : cur));
-      const i = replyIdx.current[girlId] || 0;
-      replyIdx.current[girlId] = i + 1;
-      const reply = {
-        en: girl.replies.en[i % girl.replies.en.length],
-        zh: girl.replies.zh[i % girl.replies.zh.length],
-      };
+      // Preset Q&A first; fall back to the girl's own canned replies.
+      const qa = matchQA(text);
+      let reply;
+      if (qa) {
+        reply = {
+          en: qa.a.en.replace('{city}', girl.city),
+          zh: qa.a.zh.replace('{city}', girl.city),
+        };
+      } else {
+        const i = replyIdx.current[girlId] || 0;
+        replyIdx.current[girlId] = i + 1;
+        reply = {
+          en: girl.replies.en[i % girl.replies.en.length],
+          zh: girl.replies.zh[i % girl.replies.zh.length],
+        };
+      }
       const rNow = new Date();
       const rTime = `${String(rNow.getHours()).padStart(2, '0')}:${String(rNow.getMinutes()).padStart(2, '0')}`;
       setThreads((ts) =>

@@ -25,21 +25,20 @@ export const initialThreads = [
     ],
   },
   {
-    girlId: 'isabella',
+    girlId: 'tiantian',
     unread: 0,
     messages: [
-      { from: 'me', time: '18:40', text: { en: 'Your Fashion Week photos are stunning.', zh: '你时装周的照片太惊艳了。' } },
-      { from: 'her', time: '18:52', text: { en: 'Flattery will get you everywhere, darling 💋', zh: '会说话的男人运气都不会差，亲爱的💋' } },
-      { from: 'her', time: '18:53', text: { en: 'Are you in Toronto? There’s a gallery opening Friday.', zh: '你在多伦多吗？周五有个画廊开幕式。' } },
+      { from: 'me', time: '14:02', text: { en: 'Your dessert shop looks adorable. What’s the best thing on the menu?', zh: '你的甜品店看起来好可爱，招牌是什么呀？' } },
+      { from: 'her', time: '14:10', text: { en: 'The strawberry shortcake — and the owner 🍰', zh: '草莓蛋糕呀——还有店主本人🍰' } },
     ],
   },
   {
-    girlId: 'victoria',
+    girlId: 'siqi',
     unread: 0,
     messages: [
-      { from: 'her', time: 'Sun', text: { en: 'I don’t message first. Consider this your exception.', zh: '我从不先发消息，这次算你的特例。' } },
+      { from: 'her', time: 'Sun', text: { en: 'I don’t usually message first. Consider yourself special 📸', zh: '我一般不先发消息的，你算特别的📸' } },
       { from: 'me', time: 'Sun', text: { en: 'Then I’d better make it worth your while.', zh: '那我可得让你觉得值得。' } },
-      { from: 'her', time: 'Sun', text: { en: 'We’ll see about that 👑', zh: '拭目以待👑' } },
+      { from: 'her', time: 'Sun', text: { en: 'We’ll see about that~', zh: '拭目以待~' } },
     ],
   },
 ];

@@ -6,8 +6,11 @@ const AppContext = createContext(null);
 export function AppProvider({ children }) {
   const [lang, setLang] = useState('en');
   const [credits, setCredits] = useState(500);
-  const [unlocked, setUnlocked] = useState({}); // { 'emily:gallery': true }
+  const [unlocked, setUnlocked] = useState({}); // { 'yuqing:gallery': true }
   const [toast, setToast] = useState(null);
+  const [likes, setLikes] = useState({}); // girlId -> true (no list UI, by design)
+  const [favorites, setFavorites] = useState([]); // girlIds, newest first
+  const [admirersExtra, setAdmirersExtra] = useState([]); // reciprocal favorites
 
   const t = useCallback(
     (key, vars) => {
@@ -31,9 +34,30 @@ export function AppProvider({ children }) {
     setCredits((c) => c + amount);
   }, []);
 
+  const toggleLike = useCallback((girlId) => {
+    setLikes((l) => ({ ...l, [girlId]: !l[girlId] }));
+  }, []);
+
+  const addFavorite = useCallback((girlId) => {
+    setFavorites((f) => (f.includes(girlId) ? f : [girlId, ...f]));
+  }, []);
+
+  const removeFavorite = useCallback((girlId) => {
+    setFavorites((f) => f.filter((id) => id !== girlId));
+    setAdmirersExtra((a) => a.filter((id) => id !== girlId));
+  }, []);
+
+  const addAdmirer = useCallback((girlId) => {
+    setAdmirersExtra((a) => (a.includes(girlId) ? a : [girlId, ...a]));
+  }, []);
+
   const value = useMemo(
-    () => ({ lang, setLang, credits, unlocked, unlock, topUp, t, toast, showToast }),
-    [lang, credits, unlocked, unlock, topUp, t, toast, showToast]
+    () => ({
+      lang, setLang, credits, unlocked, unlock, topUp, t, toast, showToast,
+      likes, toggleLike, favorites, addFavorite, removeFavorite, admirersExtra, addAdmirer,
+    }),
+    [lang, credits, unlocked, unlock, topUp, t, toast, showToast,
+      likes, toggleLike, favorites, addFavorite, removeFavorite, admirersExtra, addAdmirer]
   );
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;

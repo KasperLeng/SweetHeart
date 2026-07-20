@@ -32,6 +32,11 @@ export const translations = {
     viewedListDesc: 'Members you viewed',
     membersCount: '{n} members',
     emptyMatches: 'Nothing here yet — go say hi to someone!',
+    likedToast: 'Liked ❤️',
+    favAddedToast: 'Added to your Favorites ⭐',
+    favRemovedToast: 'Removed from Favorites',
+    sheFavToast: '{name} favorited you too! 💕',
+    justNow: 'Just now',
 
     about: 'About Me',
     interests: 'Interests',
@@ -119,6 +124,11 @@ export const translations = {
     viewedListDesc: '你看过的用户',
     membersCount: '{n} 位用户',
     emptyMatches: '这里还空着——快去和心动的人打个招呼吧！',
+    likedToast: '已点赞 ❤️',
+    favAddedToast: '已加入我的收藏 ⭐',
+    favRemovedToast: '已取消收藏',
+    sheFavToast: '{name} 也收藏了你！💕',
+    justNow: '刚刚',
 
     about: '关于我',
     interests: '兴趣爱好',

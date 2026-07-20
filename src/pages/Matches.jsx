@@ -23,9 +23,33 @@ const CATEGORY_ICONS = {
   viewed: EyeArrowIcon,
 };
 
+const DYN_TIME = { en: 'Just now', zh: '刚刚' };
+
+// Mock lists merged with the user's live favorites / reciprocal admirers
+function useMatchList() {
+  const { favorites, admirersExtra } = useApp();
+  return (key) => {
+    const base = matchData[key];
+    if (key === 'favorites') {
+      return [
+        ...favorites.map((girlId) => ({ girlId, time: DYN_TIME })),
+        ...base.filter((e) => !favorites.includes(e.girlId)),
+      ];
+    }
+    if (key === 'admirers') {
+      return [
+        ...admirersExtra.map((girlId) => ({ girlId, time: DYN_TIME })),
+        ...base.filter((e) => !admirersExtra.includes(e.girlId)),
+      ];
+    }
+    return base;
+  };
+}
+
 // /matches — four category cards
 export default function Matches() {
   const { t } = useApp();
+  const getList = useMatchList();
   return (
     <div className="page with-nav">
       <Header />
@@ -35,7 +59,7 @@ export default function Matches() {
       <div className="match-cat-grid">
         {MATCH_CATEGORIES.map(({ key, titleKey, descKey }) => {
           const Icon = CATEGORY_ICONS[key];
-          const list = matchData[key];
+          const list = getList(key);
           return (
             <Link key={key} to={`/matches/${key}`} className="match-cat-card">
               <div className="mc-top">
@@ -71,8 +95,9 @@ export function MatchList() {
   const navigate = useNavigate();
   const { t, lang } = useApp();
 
+  const getList = useMatchList();
   const meta = MATCH_CATEGORIES.find((c) => c.key === category);
-  const list = matchData[category] || [];
+  const list = meta ? getList(category) : [];
   if (!meta) return null;
   const Icon = CATEGORY_ICONS[category];
 

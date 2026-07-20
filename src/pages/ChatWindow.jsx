@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useApp } from '../context/AppContext.jsx';
 import { useChat } from '../context/ChatContext.jsx';
 import { getGirl } from '../data/girls.js';
+import { quickQuestions } from '../data/qa.js';
 import GirlPhoto from '../components/GirlPhoto.jsx';
 import { BackIcon, VerifiedIcon, SendIcon } from '../components/Icons.jsx';
 
@@ -73,17 +74,26 @@ export default function ChatWindow() {
         )}
       </div>
 
-      <div className="chatw-input">
-        <input
-          className="field"
-          value={draft}
-          placeholder={t('inputPlaceholder')}
-          onChange={(e) => setDraft(e.target.value)}
-          onKeyDown={(e) => e.key === 'Enter' && send()}
-        />
-        <button className="send-btn" onClick={send} disabled={!draft.trim()}>
-          <SendIcon />
-        </button>
+      <div className="chatw-bottom">
+        <div className="quick-row">
+          {quickQuestions.map((qa) => (
+            <button key={qa.q.en} className="quick-chip" onClick={() => sendMessage(id, qa.q[lang])}>
+              {qa.q[lang]}
+            </button>
+          ))}
+        </div>
+        <div className="chatw-input">
+          <input
+            className="field"
+            value={draft}
+            placeholder={t('inputPlaceholder')}
+            onChange={(e) => setDraft(e.target.value)}
+            onKeyDown={(e) => e.key === 'Enter' && send()}
+          />
+          <button className="send-btn" onClick={send} disabled={!draft.trim()}>
+            <SendIcon />
+          </button>
+        </div>
       </div>
     </div>
   );

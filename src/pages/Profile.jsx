@@ -16,13 +16,15 @@ import {
   FilmIcon,
   ShieldIcon,
   ChatIcon,
+  HeartSmallIcon,
+  StarIcon,
 } from '../components/Icons.jsx';
 import { OnlineTag } from '../components/GirlCard.jsx';
 
 export default function Profile() {
   const { id } = useParams();
   const navigate = useNavigate();
-  const { t, lang, unlocked } = useApp();
+  const { t, lang, unlocked, showToast, likes, toggleLike, favorites, addFavorite, removeFavorite, addAdmirer } = useApp();
   const { ensureThread } = useChat();
   const girl = getGirl(id);
   const [modal, setModal] = useState(null); // 'gallery' | 'videos' | null
@@ -44,6 +46,33 @@ export default function Profile() {
     navigate(`/chat/${girl.id}`);
   };
 
+  const liked = Boolean(likes[girl.id]);
+  const isFav = favorites.includes(girl.id);
+  const favRef = React.useRef(favorites);
+  favRef.current = favorites;
+
+  const onLike = () => {
+    toggleLike(girl.id);
+    if (!liked) showToast(t('likedToast'));
+  };
+
+  const onFav = () => {
+    if (isFav) {
+      removeFavorite(girl.id);
+      showToast(t('favRemovedToast'));
+    } else {
+      addFavorite(girl.id);
+      showToast(t('favAddedToast'));
+      // Fake reciprocity: a few seconds later she favorites you back
+      setTimeout(() => {
+        if (favRef.current.includes(girl.id)) {
+          addAdmirer(girl.id);
+          showToast(t('sheFavToast', { name }));
+        }
+      }, 3500);
+    }
+  };
+
   return (
     <div className="page">
       {/* Hero */}
@@ -53,6 +82,14 @@ export default function Profile() {
           <button className="hero-btn" onClick={() => navigate(-1)}>
             <BackIcon />
           </button>
+          <div className="hero-top-right">
+            <button className={`hero-btn ${liked ? 'is-liked burst' : ''}`} onClick={onLike}>
+              <HeartSmallIcon size={19} color={liked ? '#d6416f' : '#38222c'} filled={liked} />
+            </button>
+            <button className={`hero-btn ${isFav ? 'is-faved burst' : ''}`} onClick={onFav}>
+              <StarIcon size={19} color={isFav ? '#e8a13c' : '#38222c'} filled={isFav} />
+            </button>
+          </div>
         </div>
         <div className="hero-info">
           <h1>
@@ -325,13 +362,28 @@ function VerifiedVideoModal({ girl, onClose }) {
   );
 }
 
-// Video slot: plays /public video if present, otherwise a styled placeholder cover.
+// Video slot: plays /public video if present, otherwise a "coming soon" placeholder.
 function VideoTile({ girl, file, caption, locked, onLockedClick }) {
   const { t } = useApp();
   const [playing, setPlaying] = useState(false);
   const [missing, setMissing] = useState(false);
   const src = `${import.meta.env.BASE_URL}girls/${girl.id}/${file}`;
   const [c1, c2] = girl.gradient;
+
+  // Probe the file up-front so a missing video shows "coming soon" right away.
+  // (The dev server answers missing paths with the SPA's index.html, hence the content-type check.)
+  React.useEffect(() => {
+    let alive = true;
+    fetch(src, { method: 'HEAD' })
+      .then((r) => {
+        const ct = r.headers.get('content-type') || '';
+        if (alive && (!r.ok || ct.includes('text/html'))) setMissing(true);
+      })
+      .catch(() => alive && setMissing(true));
+    return () => {
+      alive = false;
+    };
+  }, [src]);
 
   if (locked) {
     return (

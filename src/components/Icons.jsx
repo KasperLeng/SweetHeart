@@ -176,8 +176,8 @@ export const HeartSmallIcon = ({ size = 16, color = 'currentColor', filled = fal
   </svg>
 );
 
-export const StarIcon = ({ size = 16, color = 'currentColor' }) => (
-  <svg width={size} height={size} viewBox="0 0 20 20" fill="none" stroke={color} strokeWidth="1.6" strokeLinejoin="round">
+export const StarIcon = ({ size = 16, color = 'currentColor', filled = false }) => (
+  <svg width={size} height={size} viewBox="0 0 20 20" fill={filled ? color : 'none'} stroke={color} strokeWidth="1.6" strokeLinejoin="round">
     <path d="M10 2.5l2.3 4.7 5.2.8-3.8 3.6.9 5.2L10 14.3l-4.6 2.5.9-5.2L2.5 8l5.2-.8L10 2.5z" />
   </svg>
 );
