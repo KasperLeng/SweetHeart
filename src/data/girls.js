@@ -372,6 +372,14 @@ export const girls = [
   },
 ];
 
+// Preferred display order; anyone not listed keeps their relative order after these.
+const DISPLAY_ORDER = ['siqi', 'tiantian', 'yuqing', 'xinyu', 'mengmeng', 'wangjing', 'zixuan'];
+girls.sort((a, b) => {
+  const ia = DISPLAY_ORDER.indexOf(a.id);
+  const ib = DISPLAY_ORDER.indexOf(b.id);
+  return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+});
+
 export function getGirl(id) {
   return girls.find((g) => g.id === id);
 }
