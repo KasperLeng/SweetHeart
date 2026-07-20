@@ -1,12 +1,12 @@
 import React, { useMemo, useRef, useState } from 'react';
 import { useApp } from '../context/AppContext.jsx';
-import { girls, CITIES } from '../data/girls.js';
+import { girls, CITIES, CITY_NAMES, cityName } from '../data/girls.js';
 import Header from '../components/Header.jsx';
 import GirlCard, { FeaturedCard } from '../components/GirlCard.jsx';
 import { SearchIcon, HeartsDecor } from '../components/Icons.jsx';
 
 export default function Home() {
-  const { t } = useApp();
+  const { t, lang } = useApp();
   const [query, setQuery] = useState('');
   const [cityFilter, setCityFilter] = useState(null);
   const gridRef = useRef(null);
@@ -15,7 +15,10 @@ export default function Home() {
     const q = query.trim().toLowerCase();
     if (cityFilter) return cityFilter;
     if (!q) return null;
-    return CITIES.find((c) => c.toLowerCase().startsWith(q)) || q;
+    // Match either the English name (prefix) or the Chinese name (contains)
+    return (
+      CITIES.find((c) => c.toLowerCase().startsWith(q) || CITY_NAMES[c].zh.includes(query.trim())) || q
+    );
   }, [query, cityFilter]);
 
   const filtered = useMemo(() => {
@@ -74,7 +77,7 @@ export default function Home() {
               setQuery('');
             }}
           >
-            {c}
+            {cityName(c, lang)}
           </button>
         ))}
       </div>
@@ -94,7 +97,9 @@ export default function Home() {
 
       <div className="section-title" ref={gridRef}>
         <h2>
-          {searching ? `${t('resultsIn')} ${capitalize(String(activeCity))}` : t('allGirls')}
+          {searching
+            ? `${t('resultsIn')} ${CITY_NAMES[activeCity] ? cityName(activeCity, lang) : capitalize(String(activeCity))}`
+            : t('allGirls')}
         </h2>
         <span className="count">{filtered.length}</span>
       </div>

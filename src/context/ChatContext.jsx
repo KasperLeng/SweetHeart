@@ -1,6 +1,6 @@
 import React, { createContext, useCallback, useContext, useMemo, useRef, useState } from 'react';
 import { initialThreads } from '../data/chats.js';
-import { getGirl } from '../data/girls.js';
+import { getGirl, cityName } from '../data/girls.js';
 import { matchQA } from '../data/qa.js';
 
 const ChatContext = createContext(null);
@@ -45,8 +45,8 @@ export function ChatProvider({ children }) {
       let reply;
       if (qa) {
         reply = {
-          en: qa.a.en.replace('{city}', girl.city),
-          zh: qa.a.zh.replace('{city}', girl.city),
+          en: qa.a.en.replace('{city}', cityName(girl.city, 'en')),
+          zh: qa.a.zh.replace('{city}', cityName(girl.city, 'zh')),
         };
       } else {
         const i = replyIdx.current[girlId] || 0;

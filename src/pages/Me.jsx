@@ -34,7 +34,7 @@ export default function Me() {
           <span className="me-tag">
             <SparkIcon size={11} color="#c9962f" /> {t('premiumMember')}
           </span>
-          <div className="me-sub">Vancouver · {t('memberSince')}</div>
+          <div className="me-sub">{lang === 'zh' ? '温哥华' : 'Vancouver'} · {t('memberSince')}</div>
         </div>
       </div>
 

@@ -4,7 +4,7 @@ import { translations, format } from '../i18n.js';
 const AppContext = createContext(null);
 
 export function AppProvider({ children }) {
-  const [lang, setLang] = useState('en');
+  const [lang, setLang] = useState('zh');
   const [credits, setCredits] = useState(500);
   const [unlocked, setUnlocked] = useState({}); // { 'yuqing:gallery': true }
   const [toast, setToast] = useState(null);

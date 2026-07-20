@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useApp } from '../context/AppContext.jsx';
 import { useChat } from '../context/ChatContext.jsx';
-import { getGirl, PHOTO_RATIOS } from '../data/girls.js';
+import { getGirl, PHOTO_RATIOS, cityName } from '../data/girls.js';
 import GirlPhoto from '../components/GirlPhoto.jsx';
 import UnlockModal from '../components/UnlockModal.jsx';
 import {
@@ -37,9 +37,10 @@ export default function Profile() {
   const galleryOpen = unlocked[`${girl.id}:gallery`];
   const videosOpen = unlocked[`${girl.id}:videos`];
 
-  // The avatar is shown as the first photo of the public album
-  const publicFiles = ['avatar.jpg', ...Array.from({ length: girl.publicPhotos }, (_, i) => `photo${i + 1}.jpg`)];
-  const lockedFiles = Array.from({ length: girl.lockedPhotos }, (_, i) => `locked${i + 1}.jpg`);
+  // Albums only show photos that actually exist — no empty placeholder frames.
+  // The avatar is shown as the first photo of the public album.
+  const publicFiles = useExistingPhotos(girl, PUBLIC_CANDIDATES);
+  const lockedFiles = useExistingPhotos(girl, LOCKED_CANDIDATES);
 
   const sayHi = () => {
     ensureThread(girl.id);
@@ -97,7 +98,7 @@ export default function Profile() {
             {girl.verified && <VerifiedIcon size={22} />}
           </h1>
           <div className="hero-meta">
-            <PinIcon size={14} /> {girl.city} · {girl.job[lang]} · {girl.height} {t('heightCm')}
+            <PinIcon size={14} /> {cityName(girl.city, lang)} · {girl.job[lang]} · {girl.height} {t('heightCm')}
           </div>
           <div className="hero-badges">
             <span className="hero-status">
@@ -138,7 +139,8 @@ export default function Profile() {
           </div>
         </section>
 
-        {/* Public photos */}
+        {/* Public photos — only real files, section hidden when there are none */}
+        {publicFiles && publicFiles.length > 0 && (
         <section className="p-section">
           <h3>
             <CameraIcon size={17} color="#c2857a" /> {t('publicPhotos')}
@@ -159,8 +161,10 @@ export default function Profile() {
             ))}
           </div>
         </section>
+        )}
 
-        {/* Locked gallery */}
+        {/* Locked gallery — only real files, section hidden when there are none */}
+        {lockedFiles && lockedFiles.length > 0 && (
         <div className="locked-section">
           <div className="locked-head">
             <h3>
@@ -169,7 +173,7 @@ export default function Profile() {
               </span>
               {t('lockedGallery')}
               <span className="sec-count">
-                {girl.lockedPhotos} {t('photos')}
+                {lockedFiles.length} {t('photos')}
               </span>
             </h3>
             {galleryOpen ? (
@@ -206,6 +210,7 @@ export default function Profile() {
             ))}
           </div>
         </div>
+        )}
 
         {/* Locked videos (hidden when the girl has none) */}
         {girl.lockedVideos > 0 && (
@@ -276,6 +281,35 @@ export default function Profile() {
       {viewer && <Lightbox girl={girl} viewer={viewer} setViewer={setViewer} />}
     </div>
   );
+}
+
+// Candidate file names probed for each girl (gaps in numbering are fine)
+const PUBLIC_CANDIDATES = ['avatar.jpg', ...Array.from({ length: 10 }, (_, i) => `photo${i + 1}.jpg`)];
+const LOCKED_CANDIDATES = Array.from({ length: 10 }, (_, i) => `locked${i + 1}.jpg`);
+
+// Returns only the files that actually exist in /public/girls/<id>/ (null while probing).
+// The dev server answers missing paths with the SPA's index.html, hence the content-type check.
+function useExistingPhotos(girl, candidates) {
+  const [existing, setExisting] = useState(null);
+  React.useEffect(() => {
+    let alive = true;
+    Promise.all(
+      candidates.map((f) =>
+        fetch(`${import.meta.env.BASE_URL}girls/${girl.id}/${f}`, { method: 'HEAD' })
+          .then((r) => {
+            const ct = r.headers.get('content-type') || '';
+            return r.ok && !ct.includes('text/html') ? f : null;
+          })
+          .catch(() => null)
+      )
+    ).then((list) => {
+      if (alive) setExisting(list.filter(Boolean));
+    });
+    return () => {
+      alive = false;
+    };
+  }, [girl.id, candidates]);
+  return existing;
 }
 
 // Fullscreen photo viewer with prev/next, counter and swipe support

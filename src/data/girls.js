@@ -4,6 +4,17 @@
 
 export const CITIES = ['Vancouver', 'Toronto', 'Calgary', 'Montreal'];
 
+export const CITY_NAMES = {
+  Vancouver: { en: 'Vancouver', zh: '温哥华' },
+  Toronto: { en: 'Toronto', zh: '多伦多' },
+  Calgary: { en: 'Calgary', zh: '卡尔加里' },
+  Montreal: { en: 'Montreal', zh: '蒙特利尔' },
+};
+
+export function cityName(city, lang) {
+  return CITY_NAMES[city]?.[lang] || city;
+}
+
 export const girls = [
   {
     id: 'yuqing',

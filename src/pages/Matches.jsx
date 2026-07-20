@@ -2,7 +2,7 @@ import React from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useApp } from '../context/AppContext.jsx';
 import { matchData, MATCH_CATEGORIES } from '../data/matches.js';
-import { getGirl } from '../data/girls.js';
+import { getGirl, cityName } from '../data/girls.js';
 import Header from '../components/Header.jsx';
 import GirlPhoto from '../components/GirlPhoto.jsx';
 import {
@@ -142,7 +142,7 @@ export function MatchList() {
                     {girl.verified && <VerifiedIcon size={13} />}
                   </div>
                   <div className="chat-preview">
-                    <PinIcon size={11} /> {girl.city} · {time[lang]}
+                    <PinIcon size={11} /> {cityName(girl.city, lang)} · {time[lang]}
                   </div>
                 </div>
                 <ChevronIcon />

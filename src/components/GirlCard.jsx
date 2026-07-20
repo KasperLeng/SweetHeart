@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { useApp } from '../context/AppContext.jsx';
 import GirlPhoto from './GirlPhoto.jsx';
 import { VerifiedIcon, PinIcon } from './Icons.jsx';
+import { cityName } from '../data/girls.js';
 
 export function OnlineTag({ girl }) {
   const { t } = useApp();
@@ -29,7 +30,7 @@ export default function GirlCard({ girl }) {
           {girl.verified && <VerifiedIcon size={14} />}
         </div>
         <div className="gc-meta">
-          <PinIcon /> {girl.city}
+          <PinIcon /> {cityName(girl.city, lang)}
         </div>
       </div>
     </Link>
@@ -48,7 +49,7 @@ export function FeaturedCard({ girl }) {
           {girl.verified && <VerifiedIcon size={16} />}
         </div>
         <div className="fc-meta">
-          <PinIcon /> {girl.city}
+          <PinIcon /> {cityName(girl.city, lang)}
           {girl.online && (
             <>
               · <span className="online-dot" style={{ boxShadow: 'none' }} /> {t('online')}

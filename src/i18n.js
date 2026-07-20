@@ -97,7 +97,7 @@ export const translations = {
     bannerTitle: '遇见你的甜心',
     bannerSub: '真人认证 · 真实邂逅 · 绝对私密',
     bannerCta: '立即探索',
-    searchPlaceholder: '按城市搜索 — Vancouver、Toronto…',
+    searchPlaceholder: '按城市搜索 — 温哥华、多伦多…',
     featured: '精选甜心',
     allGirls: '发现',
     resultsIn: '甜心 · ',
