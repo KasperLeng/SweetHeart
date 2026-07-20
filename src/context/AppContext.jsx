@@ -1,17 +1,9 @@
 import React, { createContext, useCallback, useContext, useMemo, useState } from 'react';
 import { translations, format } from '../i18n.js';
-import { initialThreads } from '../data/chats.js';
 
 const AppContext = createContext(null);
 
 export const CHAT_UNLOCK_PRICE = 50;
-
-// A chat starts unlocked only if the user has already replied in it (has a 'me' message).
-// Threads where the girl messaged first and the user hasn't answered start locked.
-const seedChatUnlocked = {};
-initialThreads.forEach((th) => {
-  if (th.messages.some((m) => m.from === 'me')) seedChatUnlocked[th.girlId] = true;
-});
 
 export function AppProvider({ children }) {
   const [lang, setLang] = useState('zh');
@@ -21,7 +13,7 @@ export function AppProvider({ children }) {
   const [likes, setLikes] = useState({}); // girlId -> true (no list UI, by design)
   const [favorites, setFavorites] = useState([]); // girlIds, newest first
   const [admirersExtra, setAdmirersExtra] = useState([]); // reciprocal favorites
-  const [chatUnlocked, setChatUnlocked] = useState(seedChatUnlocked); // girlId -> true
+  const [chatUnlocked, setChatUnlocked] = useState({}); // girlId -> true; every chat starts locked
 
   const t = useCallback(
     (key, vars) => {
