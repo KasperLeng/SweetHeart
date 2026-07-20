@@ -4,13 +4,14 @@ import { useApp } from '../context/AppContext.jsx';
 import { useChat } from '../context/ChatContext.jsx';
 import { getGirl } from '../data/girls.js';
 import { quickQuestions } from '../data/qa.js';
+import ChatUnlockModal from '../components/ChatUnlockModal.jsx';
 import GirlPhoto from '../components/GirlPhoto.jsx';
 import { BackIcon, VerifiedIcon, SendIcon } from '../components/Icons.jsx';
 
 export default function ChatWindow() {
   const { id } = useParams();
   const navigate = useNavigate();
-  const { t, lang } = useApp();
+  const { t, lang, chatUnlocked } = useApp();
   const { threads, sendMessage, markRead, ensureThread, typingFor } = useChat();
   const [draft, setDraft] = useState('');
   const bodyRef = useRef(null);
@@ -18,17 +19,30 @@ export default function ChatWindow() {
   const girl = getGirl(id);
   const thread = threads.find((th) => th.girlId === id);
   const typing = typingFor === id;
+  const locked = !chatUnlocked[id];
 
   useEffect(() => {
+    if (locked) return; // don't reveal messages until unlocked
     ensureThread(id);
     markRead(id);
-  }, [id, ensureThread, markRead]);
+  }, [id, ensureThread, markRead, locked]);
 
   useEffect(() => {
     bodyRef.current?.scrollTo({ top: bodyRef.current.scrollHeight, behavior: 'smooth' });
   }, [thread?.messages.length, typing]);
 
   if (!girl) return null;
+
+  // Safety gate: if this chat was reached while still locked, prompt to unlock.
+  if (locked) {
+    return (
+      <ChatUnlockModal
+        girl={girl}
+        onClose={() => navigate(-1)}
+        onUnlocked={() => {}}
+      />
+    );
+  }
 
   const send = () => {
     const text = draft.trim();

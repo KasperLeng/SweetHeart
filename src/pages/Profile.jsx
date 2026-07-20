@@ -5,6 +5,7 @@ import { useChat } from '../context/ChatContext.jsx';
 import { getGirl, PHOTO_RATIOS, cityName } from '../data/girls.js';
 import GirlPhoto from '../components/GirlPhoto.jsx';
 import UnlockModal from '../components/UnlockModal.jsx';
+import ChatUnlockModal from '../components/ChatUnlockModal.jsx';
 import {
   BackIcon,
   VerifiedIcon,
@@ -24,12 +25,13 @@ import { OnlineTag } from '../components/GirlCard.jsx';
 export default function Profile() {
   const { id } = useParams();
   const navigate = useNavigate();
-  const { t, lang, unlocked, showToast, likes, toggleLike, favorites, addFavorite, removeFavorite, addAdmirer } = useApp();
+  const { t, lang, unlocked, showToast, likes, toggleLike, favorites, addFavorite, removeFavorite, addAdmirer, chatUnlocked } = useApp();
   const { ensureThread } = useChat();
   const girl = getGirl(id);
   const [modal, setModal] = useState(null); // 'gallery' | 'videos' | null
   const [showVerified, setShowVerified] = useState(false);
   const [viewer, setViewer] = useState(null); // { files: string[], index: number } | null
+  const [showChatUnlock, setShowChatUnlock] = useState(false);
 
   if (!girl) return null;
 
@@ -42,9 +44,18 @@ export default function Profile() {
   const publicFiles = useExistingPhotos(girl, PUBLIC_CANDIDATES);
   const lockedFiles = useExistingPhotos(girl, LOCKED_CANDIDATES);
 
-  const sayHi = () => {
+  const openChat = () => {
     ensureThread(girl.id);
     navigate(`/chat/${girl.id}`);
+  };
+
+  const sayHi = () => {
+    // First-time chats cost credits to unlock; free once unlocked.
+    if (chatUnlocked[girl.id]) {
+      openChat();
+    } else {
+      setShowChatUnlock(true);
+    }
   };
 
   const liked = Boolean(likes[girl.id]);
@@ -279,6 +290,16 @@ export default function Profile() {
       {modal && <UnlockModal girl={girl} type={modal} onClose={() => setModal(null)} />}
       {showVerified && <VerifiedVideoModal girl={girl} onClose={() => setShowVerified(false)} />}
       {viewer && <Lightbox girl={girl} viewer={viewer} setViewer={setViewer} />}
+      {showChatUnlock && (
+        <ChatUnlockModal
+          girl={girl}
+          onClose={() => setShowChatUnlock(false)}
+          onUnlocked={() => {
+            setShowChatUnlock(false);
+            openChat();
+          }}
+        />
+      )}
     </div>
   );
 }

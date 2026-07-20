@@ -1,7 +1,17 @@
 import React, { createContext, useCallback, useContext, useMemo, useState } from 'react';
 import { translations, format } from '../i18n.js';
+import { initialThreads } from '../data/chats.js';
 
 const AppContext = createContext(null);
+
+export const CHAT_UNLOCK_PRICE = 50;
+
+// A chat starts unlocked only if the user has already replied in it (has a 'me' message).
+// Threads where the girl messaged first and the user hasn't answered start locked.
+const seedChatUnlocked = {};
+initialThreads.forEach((th) => {
+  if (th.messages.some((m) => m.from === 'me')) seedChatUnlocked[th.girlId] = true;
+});
 
 export function AppProvider({ children }) {
   const [lang, setLang] = useState('zh');
@@ -11,6 +21,7 @@ export function AppProvider({ children }) {
   const [likes, setLikes] = useState({}); // girlId -> true (no list UI, by design)
   const [favorites, setFavorites] = useState([]); // girlIds, newest first
   const [admirersExtra, setAdmirersExtra] = useState([]); // reciprocal favorites
+  const [chatUnlocked, setChatUnlocked] = useState(seedChatUnlocked); // girlId -> true
 
   const t = useCallback(
     (key, vars) => {
@@ -51,13 +62,25 @@ export function AppProvider({ children }) {
     setAdmirersExtra((a) => (a.includes(girlId) ? a : [girlId, ...a]));
   }, []);
 
+  // One-time paid unlock to open a conversation; free forever after.
+  const unlockChat = useCallback((girlId) => {
+    setCredits((c) => c - CHAT_UNLOCK_PRICE);
+    setChatUnlocked((u) => ({ ...u, [girlId]: true }));
+  }, []);
+
+  const markChatUnlocked = useCallback((girlId) => {
+    setChatUnlocked((u) => (u[girlId] ? u : { ...u, [girlId]: true }));
+  }, []);
+
   const value = useMemo(
     () => ({
       lang, setLang, credits, unlocked, unlock, topUp, t, toast, showToast,
       likes, toggleLike, favorites, addFavorite, removeFavorite, admirersExtra, addAdmirer,
+      chatUnlocked, unlockChat, markChatUnlocked, chatUnlockPrice: CHAT_UNLOCK_PRICE,
     }),
     [lang, credits, unlocked, unlock, topUp, t, toast, showToast,
-      likes, toggleLike, favorites, addFavorite, removeFavorite, admirersExtra, addAdmirer]
+      likes, toggleLike, favorites, addFavorite, removeFavorite, admirersExtra, addAdmirer,
+      chatUnlocked, unlockChat, markChatUnlocked]
   );
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;

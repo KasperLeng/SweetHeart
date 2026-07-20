@@ -38,6 +38,13 @@ export const translations = {
     sheFavToast: '{name} favorited you too! 💕',
     justNow: 'Just now',
 
+    unlockChatTitle: 'Unlock Chat',
+    unlockChatDesc: 'Unlock to chat with {name} anytime — one time only.',
+    unlockChatConfirm: 'Unlock Chat',
+    chatUnlockedToast: 'Chat unlocked 💬',
+    tapToUnlock: 'Tap to unlock',
+    lockedMessage: 'New message — unlock to read',
+
     about: 'About Me',
     interests: 'Interests',
     publicPhotos: 'Public Photos',
@@ -129,6 +136,13 @@ export const translations = {
     favRemovedToast: '已取消收藏',
     sheFavToast: '{name} 也收藏了你！💕',
     justNow: '刚刚',
+
+    unlockChatTitle: '解锁聊天',
+    unlockChatDesc: '解锁后即可与 {name} 无限畅聊——仅需一次。',
+    unlockChatConfirm: '解锁聊天',
+    chatUnlockedToast: '聊天已解锁 💬',
+    tapToUnlock: '点击解锁',
+    lockedMessage: '新消息——解锁后查看',
 
     about: '关于我',
     interests: '兴趣爱好',

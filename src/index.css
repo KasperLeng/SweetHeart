@@ -1010,6 +1010,43 @@ img.real {
   bottom: 2px;
   z-index: 2;
 }
+.chat-avatar.blurred .photo-ph,
+.chat-avatar.blurred img.real {
+  filter: blur(7px) saturate(1.1);
+  transform: scale(1.2);
+}
+.avatar-lock {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(80, 30, 50, 0.3);
+  z-index: 2;
+}
+.locked-preview {
+  position: relative;
+}
+.preview-blur {
+  filter: blur(4px);
+  opacity: 0.7;
+  user-select: none;
+}
+.chat-lock-tag {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--grad-rose);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(199, 58, 104, 0.4);
+}
+button.chat-item {
+  width: 100%;
+  text-align: left;
+  font: inherit;
+}
 .chat-mid {
   flex: 1;
   min-width: 0;
