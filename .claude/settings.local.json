@@ -4,7 +4,9 @@
       "PowerShell($ids = 'emily','sophia','chloe','isabella','mia','ava','lily','grace','zoe','natalie','camille','victoria'; foreach \\($id in $ids\\) { New-Item -ItemType Directory -Force \"public\\\\girls\\\\$id\" | Out-Null }; Get-ChildItem public\\\\girls | Select-Object -ExpandProperty Name)",
       "PowerShell(npm run build 2>$null)",
       "PowerShell(git add -A)",
-      "PowerShell(git push origin main)"
+      "PowerShell(git push origin main)",
+      "PowerShell(git fetch origin 2>&1)",
+      "PowerShell($new = 'vivian','ruolan','meiling','xiaoyun','yaqin','keke','yuyan','nannan','qianqian'; foreach \\($d in $new\\) { New-Item -ItemType Directory -Force \"public\\\\girls\\\\$d\" | Out-Null }; \\(Get-ChildItem public\\\\girls -Directory\\).Count)"
     ]
   }
 }

@@ -8,21 +8,30 @@
 public/girls/<女生id>/
 ```
 
-11 位女生的 id 和对应城市：
+20 位女生的 id 和对应城市：
 
-| id       | 姓名 | 城市      | 照片状态       |
-| -------- | ---- | --------- | -------------- |
-| yuqing   | 雨晴 | Vancouver | 已放（部分）   |
-| lemon    | 柠檬 | Toronto   | 已放（部分）   |
-| mengmeng | 梦梦 | Calgary   | 已放（部分）   |
-| xinyu    | 欣雨 | Vancouver | 待放           |
-| wangjing | 王静 | Vancouver | 待放           |
-| siqi     | 思琪 | Toronto   | 待放           |
-| wanwan   | 婉婉 | Montreal  | 待放           |
-| xiaolu   | 小鹿 | Calgary   | 待放           |
-| anran    | 安然 | Montreal  | 待放           |
-| tiantian | 甜甜 | Toronto   | 待放           |
-| zixuan   | 紫萱 | Vancouver | 待放           |
+| id        | 姓名   | 年龄 | 城市      |
+| --------- | ------ | ---- | --------- |
+| siqi      | 思琪   | 24   | Toronto   |
+| tiantian  | 甜甜   | 21   | Toronto   |
+| yuqing    | 雨晴   | 23   | Vancouver |
+| xinyu     | 欣雨   | 24   | Vancouver |
+| mengmeng  | 梦梦   | 21   | Calgary   |
+| wangjing  | 王静   | 26   | Vancouver |
+| zixuan    | 紫萱   | 25   | Vancouver |
+| lemon     | 柠檬   | 22   | Toronto   |
+| wanwan    | 婉婉   | 26   | Montreal  |
+| xiaolu    | 小鹿   | 22   | Calgary   |
+| anran     | 安然   | 27   | Montreal  |
+| vivian    | 薇薇安 Vivian | 31 | Vancouver |
+| ruolan    | 若兰   | 34   | Vancouver |
+| meiling   | 美玲   | 36   | Toronto   |
+| xiaoyun   | 晓芸   | 32   | Calgary   |
+| yaqin     | 雅琴   | 38   | Montreal  |
+| keke      | 可可   | 23   | Toronto   |
+| yuyan     | 语嫣   | 25   | Montreal  |
+| nannan    | 楠楠   | 27   | Calgary   |
+| qianqian  | 芊芊   | 24   | Vancouver |
 
 ## 每个文件夹里的文件命名
 
