@@ -503,7 +503,7 @@ export const girls = [
     id: 'yaqin',
     name: 'Yaqin',
     nameZh: '雅琴',
-    age: 38,
+    age: 33,
     city: 'Montreal',
     height: 165,
     job: { en: 'Wine Importer', zh: '红酒进口商' },
@@ -513,8 +513,8 @@ export const girls = [
     featured: false,
     gradient: ['#D6B4C2', '#A57B90'],
     bio: {
-      en: 'Like a good vintage, I only get better 🍷 38, well-travelled, and very hard to impress — care to try?',
-      zh: '像好年份的酒，我只会越来越好🍷 38 岁，走过很多地方，很难被打动——要试试吗？',
+      en: 'Like a good vintage, I only get better 🍷 33, well-travelled, and very hard to impress — care to try?',
+      zh: '像好年份的酒，我只会越来越好🍷 33 岁，走过很多地方，很难被打动——要试试吗？',
     },
     interests: [
       { en: 'Wine Tasting', zh: '品酒' },

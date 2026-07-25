@@ -27,7 +27,7 @@ public/girls/<女生id>/
 | ruolan    | 若兰   | 34   | Vancouver |
 | meiling   | 美玲   | 36   | Toronto   |
 | xiaoyun   | 晓芸   | 32   | Calgary   |
-| yaqin     | 雅琴   | 38   | Montreal  |
+| yaqin     | 雅琴   | 33   | Montreal  |
 | keke      | 可可   | 23   | Toronto   |
 | yuyan     | 语嫣   | 25   | Montreal  |
 | nannan    | 楠楠   | 27   | Calgary   |
