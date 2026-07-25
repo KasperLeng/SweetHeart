@@ -633,10 +633,10 @@ export const girls = [
     id: 'qianqian',
     name: 'Qianqian',
     nameZh: '芊芊',
-    age: 24,
+    age: 19,
     city: 'Vancouver',
     height: 162,
-    job: { en: 'Dance Teacher', zh: '舞蹈老师' },
+    job: { en: 'Dance Student', zh: '舞蹈系学生' },
     verified: true,
     online: true,
     featured: false,
@@ -657,25 +657,25 @@ export const girls = [
     galleryPrice: 100,
     videoPrice: 180,
     replies: {
-      en: ['Hi~ my class just ended, feet are sore but mood is great 💃', 'I can teach anyone to dance. Even you, promise.', 'Come to my studio recital — I’ll dedicate a dance to you.'],
-      zh: ['嗨~ 刚下课，脚很酸但心情很好💃', '我能教会任何人跳舞，包括你，我保证。', '来看我们舞室的汇演呀——我给你专门跳一支。'],
+      en: ['Hi~ just finished practice, feet are sore but mood is great 💃', 'I could teach anyone to dance. Even you, promise.', 'Come to our school recital — I’ll dedicate a dance to you.'],
+      zh: ['嗨~ 刚练完舞，脚很酸但心情很好💃', '我能教会任何人跳舞，包括你，我保证。', '来看我们学校的汇演呀——我给你专门跳一支。'],
     },
   },
   {
     id: 'jiayi',
     name: 'Jiayi',
     nameZh: '佳仪',
-    age: 28,
+    age: 20,
     city: 'Toronto',
     height: 169,
-    job: { en: 'Architect', zh: '建筑师' },
+    job: { en: 'Architecture Student', zh: '建筑系学生' },
     verified: true,
     online: true,
     featured: false,
     gradient: ['#CFD8CB', '#93A68E'],
     bio: {
-      en: 'I draw buildings that outlive us 📐 Precise at work, spontaneous everywhere else. Show me a city corner I haven’t seen.',
-      zh: '我画的房子会比我们活得久📐 工作时一丝不苟，其他时候很随性。带我去看一个我没见过的街角吧。',
+      en: 'I sketch buildings that will outlive us 📐 Serious about design, silly about everything else. Show me a city corner I haven’t seen.',
+      zh: '我画的房子会比我们活得久📐 对设计很认真，其他时候很傻气。带我去看一个我没见过的街角吧。',
     },
     interests: [
       { en: 'Architecture', zh: '建筑' },
@@ -689,26 +689,26 @@ export const girls = [
     galleryPrice: 120,
     videoPrice: 200,
     replies: {
-      en: ['Hey~ still at the studio, deadline week 📐', 'I notice details other people miss. Including in people.', 'Walk with me downtown? I’ll tell you the story behind every building.'],
-      zh: ['嘿~ 还在工作室，这周赶图📐', '我很会注意别人忽略的细节，看人也一样。', '陪我在市区走走？每栋楼背后的故事我都讲给你听。'],
+      en: ['Hey~ still in the studio, submission week 📐', 'I notice details other people miss. Including in people.', 'Walk with me downtown? I’ll tell you the story behind every building.'],
+      zh: ['嘿~ 还在工作室，这周交图📐', '我很会注意别人忽略的细节，看人也一样。', '陪我在市区走走？每栋楼背后的故事我都讲给你听。'],
     },
   },
   {
     id: 'jessica',
     name: 'Jessica',
     nameZh: 'Jessica',
-    age: 30,
+    age: 21,
     city: 'Montreal',
     height: 167,
-    job: { en: 'Dentist', zh: '牙医' },
+    job: { en: 'Dental Student', zh: '牙科学生' },
     verified: true,
     online: false,
     lastActive: '2h',
     featured: false,
     gradient: ['#E3C8D9', '#B58EA9'],
     bio: {
-      en: 'Yes, I’ll notice your smile first 🦷 Thirty, settled, and looking for someone who makes me laugh hard enough to show all my teeth.',
-      zh: '没错，我第一眼就会看你的笑容🦷 30 岁，生活安定，想找个能逗我开怀大笑的人。',
+      en: 'Yes, I’ll notice your smile first 🦷 Studying hard, laughing harder — find me someone who makes me show all my teeth.',
+      zh: '没错，我第一眼就会看你的笑容🦷 学习很拼，笑得更拼——想找个能逗我开怀大笑的人。',
     },
     interests: [
       { en: 'Skincare', zh: '护肤' },
@@ -722,19 +722,40 @@ export const girls = [
     galleryPrice: 130,
     videoPrice: 210,
     replies: {
-      en: ['Hi! Last patient just left 🦷', 'Don’t worry, I promise not to talk about flossing on a first date.', 'You have a nice smile. Professional opinion.'],
-      zh: ['嗨！最后一个病人刚走🦷', '放心，第一次约会我保证不聊牙线的事。', '你笑起来很好看，专业意见哦。'],
+      en: ['Hi! Just got out of my last lecture 🦷', 'Don’t worry, I promise not to talk about flossing on a first date.', 'You have a nice smile. Almost-professional opinion.'],
+      zh: ['嗨！刚上完最后一节课🦷', '放心，第一次约会我保证不聊牙线的事。', '你笑起来很好看，准专业意见哦。'],
     },
   },
 ];
 
-// Preferred display order; anyone not listed keeps their relative order after these.
-const DISPLAY_ORDER = ['siqi', 'tiantian', 'yuqing', 'xinyu', 'mengmeng', 'wangjing', 'zixuan'];
-girls.sort((a, b) => {
-  const ia = DISPLAY_ORDER.indexOf(a.id);
-  const ib = DISPLAY_ORDER.indexOf(b.id);
-  return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
-});
+// Girls with the richest galleries show first.
+// Counts = photos + videos on disk in /public/girls/<id>/.
+// Update a number here after adding or removing files for that girl.
+const MEDIA_COUNT = {
+  jiayi: 14,
+  jessica: 13,
+  qianqian: 12,
+  yaqin: 11,
+  tiantian: 11,
+  sabrina: 10,
+  nannan: 10,
+  chloe: 10,
+  meiling: 10,
+  yuyan: 9,
+  ruolan: 9,
+  siqi: 8,
+  anran: 8,
+  zixuan: 6,
+  yuqing: 6,
+  lemon: 6,
+  vivian: 6,
+  xiaolu: 5,
+  wanwan: 5,
+  xinyu: 5,
+  mengmeng: 4,
+  wangjing: 4,
+};
+girls.sort((a, b) => (MEDIA_COUNT[b.id] || 0) - (MEDIA_COUNT[a.id] || 0));
 
 export function getGirl(id) {
   return girls.find((g) => g.id === id);
