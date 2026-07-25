@@ -8,7 +8,7 @@
 public/girls/<女生id>/
 ```
 
-20 位女生的 id 和对应城市：
+22 位女生的 id 和对应城市：
 
 | id        | 姓名   | 年龄 | 城市      |
 | --------- | ------ | ---- | --------- |
@@ -32,6 +32,8 @@ public/girls/<女生id>/
 | yuyan     | 语嫣   | 25   | Montreal  |
 | nannan    | 楠楠   | 27   | Calgary   |
 | qianqian  | 芊芊   | 24   | Vancouver |
+| jiayi     | 佳仪   | 28   | Toronto   |
+| jessica   | Jessica | 30  | Montreal  |
 
 ## 每个文件夹里的文件命名
 
