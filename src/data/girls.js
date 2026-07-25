@@ -728,34 +728,37 @@ export const girls = [
   },
 ];
 
-// Girls with the richest galleries show first.
-// Counts = photos + videos on disk in /public/girls/<id>/.
-// Update a number here after adding or removing files for that girl.
-const MEDIA_COUNT = {
-  jiayi: 14,
-  jessica: 13,
-  qianqian: 12,
-  yaqin: 11,
-  tiantian: 11,
-  sabrina: 10,
-  nannan: 10,
-  chloe: 10,
-  meiling: 10,
-  yuyan: 9,
-  ruolan: 9,
-  siqi: 8,
-  anran: 8,
-  zixuan: 6,
-  yuqing: 6,
-  lemon: 6,
-  vivian: 6,
-  xiaolu: 5,
-  wanwan: 5,
-  xinyu: 5,
-  mengmeng: 4,
-  wangjing: 4,
+// Display order: most videos first, then richest galleries.
+// [videos, photos] on disk in /public/girls/<id>/ — update after adding files.
+const MEDIA = {
+  qianqian: [2, 10],
+  tiantian: [2, 9],
+  yaqin: [2, 9],
+  nannan: [2, 8],
+  sabrina: [2, 8],
+  meiling: [2, 8],
+  chloe: [2, 8],
+  siqi: [2, 6],
+  yuqing: [2, 4],
+  jessica: [1, 12],
+  yuyan: [1, 8],
+  ruolan: [1, 8],
+  vivian: [1, 5],
+  lemon: [1, 5],
+  xinyu: [1, 4],
+  mengmeng: [1, 3],
+  wangjing: [1, 3],
+  jiayi: [0, 14],
+  anran: [0, 8],
+  zixuan: [0, 6],
+  xiaolu: [0, 5],
+  wanwan: [0, 5],
 };
-girls.sort((a, b) => (MEDIA_COUNT[b.id] || 0) - (MEDIA_COUNT[a.id] || 0));
+girls.sort((a, b) => {
+  const [av, ap] = MEDIA[a.id] || [0, 0];
+  const [bv, bp] = MEDIA[b.id] || [0, 0];
+  return bv - av || bv + bp - (av + ap);
+});
 
 export function getGirl(id) {
   return girls.find((g) => g.id === id);
