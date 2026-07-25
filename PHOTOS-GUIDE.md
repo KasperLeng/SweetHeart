@@ -23,12 +23,12 @@ public/girls/<女生id>/
 | wanwan    | 婉婉   | 26   | Montreal  |
 | xiaolu    | 小鹿   | 22   | Calgary   |
 | anran     | 安然   | 27   | Montreal  |
-| vivian    | 薇薇安 Vivian | 31 | Vancouver |
+| vivian    | Vivian | 31   | Vancouver |
 | ruolan    | 若兰   | 34   | Vancouver |
 | meiling   | 美玲   | 36   | Toronto   |
-| xiaoyun   | 晓芸   | 32   | Calgary   |
+| sabrina   | Sabrina | 32  | Calgary   |
 | yaqin     | 雅琴   | 33   | Montreal  |
-| keke      | 可可   | 23   | Toronto   |
+| chloe     | Chloe  | 23   | Toronto   |
 | yuyan     | 语嫣   | 25   | Montreal  |
 | nannan    | 楠楠   | 27   | Calgary   |
 | qianqian  | 芊芊   | 24   | Vancouver |
