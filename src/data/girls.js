@@ -1,4 +1,4 @@
-// Mock data — 11 girls across 4 cities.
+// Mock data — 27 girls across 4 cities.
 // Photos: put real images in /public/girls/<id>/ following PHOTOS-GUIDE.md.
 // Until then, elegant gradient placeholders are shown automatically.
 
@@ -53,7 +53,7 @@ export const girls = [
     name: 'Lemon',
     nameZh: '柠檬',
     age: 22,
-    city: 'Toronto',
+    city: 'Vancouver',
     height: 162,
     job: { en: 'Bartender', zh: '调酒师' },
     verified: true,
@@ -277,7 +277,7 @@ export const girls = [
     id: 'anran',
     name: 'Anran',
     nameZh: '安然',
-    age: 27,
+    age: 35,
     city: 'Montreal',
     height: 166,
     job: { en: 'Nurse', zh: '护士' },
@@ -726,6 +726,158 @@ export const girls = [
       zh: ['嗨！刚上完最后一节课🦷', '放心，第一次约会我保证不聊牙线的事。', '你笑起来很好看，准专业意见哦。'],
     },
   },
+  {
+    id: 'bella',
+    name: 'Bella',
+    nameZh: 'Bella',
+    age: 24,
+    city: 'Toronto',
+    height: 166,
+    job: { en: 'Jewelry Designer', zh: '珠宝设计师' },
+    verified: true,
+    online: true,
+    featured: true,
+    gradient: ['#CBE0EA', '#88B4C9'],
+    bio: {
+      en: 'I design things people wear close to their skin 💎 I have very good taste — you’ll see for yourself.',
+      zh: '我设计的东西，都是贴着皮肤戴的💎 我的品味很好，你会亲眼看到的。',
+    },
+    interests: [
+      { en: 'Jewelry', zh: '珠宝' },
+      { en: 'Champagne', zh: '香槟' },
+      { en: 'Art Fairs', zh: '艺术展' },
+      { en: 'Night Drives', zh: '夜晚兜风' },
+    ],
+    lockedVideos: 0,
+    galleryPrice: 120,
+    videoPrice: 200,
+    replies: {
+      en: ['Hi 💎 I was just sketching a new piece.', 'Tell me your favorite stone and I’ll tell you about you.', 'I could design something just for you. It would take a few meetings though.'],
+      zh: ['嗨💎 刚在画一件新作品的草图。', '告诉我你最喜欢的宝石，我来说说你是什么样的人。', '我可以为你设计一件独一无二的，不过要见好几次面哦。'],
+    },
+  },
+  {
+    id: 'aria',
+    name: 'Aria',
+    nameZh: 'Aria',
+    age: 26,
+    city: 'Calgary',
+    height: 168,
+    job: { en: 'Violinist', zh: '小提琴手' },
+    verified: true,
+    online: true,
+    featured: true,
+    gradient: ['#D5E3C7', '#9CBE86'],
+    bio: {
+      en: 'On stage I’m all discipline 🎻 Off stage is a completely different piece. Want a private performance?',
+      zh: '在台上我很自律🎻 下了台完全是另一首曲子。想听一场私人演出吗？',
+    },
+    interests: [
+      { en: 'Classical Music', zh: '古典乐' },
+      { en: 'Red Wine', zh: '红酒' },
+      { en: 'Long Baths', zh: '泡澡' },
+      { en: 'Late Talks', zh: '深夜聊天' },
+    ],
+    lockedVideos: 0,
+    galleryPrice: 110,
+    videoPrice: 190,
+    replies: {
+      en: ['Hello~ I just finished rehearsal 🎻', 'My hands are trained to be very precise. Just saying.', 'Come to my next concert? I’ll look for you in the audience.'],
+      zh: ['你好呀～刚排练完🎻', '我的手被训练得非常灵巧，随便说说而已。', '来听我下一场音乐会吧？我会在台上找你的。'],
+    },
+  },
+  {
+    id: 'nicole',
+    name: 'Nicole',
+    nameZh: 'Nicole',
+    age: 29,
+    city: 'Montreal',
+    height: 170,
+    job: { en: 'Real Estate Agent', zh: '地产经纪' },
+    verified: true,
+    online: false,
+    lastActive: '2h',
+    featured: true,
+    gradient: ['#E7B9C6', '#B87189'],
+    bio: {
+      en: 'I sell people the home of their dreams 🏙️ Mine is still empty on one side. Interested in a viewing?',
+      zh: '我帮别人买下梦想中的家🏙️ 而我自己家的另一半还空着，要来看看房吗？',
+    },
+    interests: [
+      { en: 'Skyline Views', zh: '城市夜景' },
+      { en: 'Heels', zh: '高跟鞋' },
+      { en: 'Whisky', zh: '威士忌' },
+      { en: 'Weekend Getaways', zh: '周末旅行' },
+    ],
+    lockedVideos: 0,
+    galleryPrice: 130,
+    videoPrice: 220,
+    replies: {
+      en: ['Hi 🏙️ just wrapped my last showing of the day.', 'I close deals for a living. Careful — I’m very persuasive.', 'Dinner after work? I know every good table in this city.'],
+      zh: ['嗨🏙️ 刚带完今天最后一组客户。', '我靠谈成交易吃饭的，小心点——我很有说服力。', '下班一起吃饭？这城里好吃的我都知道。'],
+    },
+  },
+  {
+    id: 'selina',
+    name: 'Selina',
+    nameZh: 'Selina',
+    age: 22,
+    city: 'Toronto',
+    height: 163,
+    job: { en: 'Nail Artist', zh: '美甲师' },
+    verified: true,
+    online: true,
+    featured: true,
+    gradient: ['#EBD3E9', '#C193C0'],
+    bio: {
+      en: 'I hold hands for a living 💅 Most girls come to my studio for the nails. They stay for the gossip.',
+      zh: '我的工作就是牵着别人的手💅 大家来我店里是为了做指甲，留下来是为了听八卦。',
+    },
+    interests: [
+      { en: 'Nail Art', zh: '美甲' },
+      { en: 'K-Pop', zh: 'K-Pop' },
+      { en: 'Bubble Tea', zh: '奶茶' },
+      { en: 'Claw Machines', zh: '抓娃娃机' },
+    ],
+    lockedVideos: 0,
+    galleryPrice: 90,
+    videoPrice: 160,
+    replies: {
+      en: ['Heyy 💅 do you like this color? I did it myself.', 'Come in and I’ll do your hands for free. Only you though.', 'I talk a lot. Hope you don’t mind~'],
+      zh: ['嘿嘿💅 喜欢这个颜色吗？我自己做的。', '来店里嘛，免费帮你做手，只对你哦。', '我话很多的，你不会介意吧~'],
+    },
+  },
+  {
+    id: 'monica',
+    name: 'Monica',
+    nameZh: 'Monica',
+    age: 33,
+    city: 'Calgary',
+    height: 167,
+    job: { en: 'Hotel Manager', zh: '酒店经理' },
+    verified: true,
+    online: false,
+    lastActive: '5h',
+    featured: true,
+    gradient: ['#C6CBDE', '#8A90B4'],
+    bio: {
+      en: 'I run a hotel, so I know exactly how to make someone comfortable 🥂 I’ve just never had time for myself.',
+      zh: '我管理一家酒店，所以太懂怎么让人舒服了🥂 只是一直没时间留给自己。',
+    },
+    interests: [
+      { en: 'Fine Dining', zh: '精致晚餐' },
+      { en: 'Golf', zh: '高尔夫' },
+      { en: 'Jazz', zh: '爵士乐' },
+      { en: 'Ski Trips', zh: '滑雪' },
+    ],
+    lockedVideos: 0,
+    galleryPrice: 140,
+    videoPrice: 230,
+    replies: {
+      en: ['Good evening 🥂 the lobby finally went quiet.', 'I’m used to taking care of everyone. It’s been a while since someone took care of me.', 'I have a very good suite. And a very quiet floor.'],
+      zh: ['晚上好🥂 大堂终于安静下来了。', '我习惯了照顾所有人，已经很久没人照顾过我了。', '我这儿有间很好的套房，那一层也很安静。'],
+    },
+  },
 ];
 
 // Display order: most videos first, then richest galleries.
@@ -753,8 +905,20 @@ const MEDIA = {
   zixuan: [0, 6],
   xiaolu: [0, 5],
   wanwan: [0, 5],
+  bella: [1, 15],
+  aria: [1, 5],
+  nicole: [1, 2],
+  selina: [1, 6],
+  monica: [1, 6],
 };
+// Pinned to the front of the roster, in this order. Also drives the order they
+// appear in the Featured carousel on the home page.
+const PINNED = ['bella', 'selina', 'aria', 'monica', 'nicole', 'lemon'];
+
 girls.sort((a, b) => {
+  const ai = PINNED.indexOf(a.id);
+  const bi = PINNED.indexOf(b.id);
+  if (ai !== -1 || bi !== -1) return (ai === -1 ? PINNED.length : ai) - (bi === -1 ? PINNED.length : bi);
   const [av, ap] = MEDIA[a.id] || [0, 0];
   const [bv, bp] = MEDIA[b.id] || [0, 0];
   return bv - av || bv + bp - (av + ap);
