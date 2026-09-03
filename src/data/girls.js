@@ -913,7 +913,7 @@ const MEDIA = {
 };
 // Pinned to the front of the roster, in this order. Also drives the order they
 // appear in the Featured carousel on the home page.
-const PINNED = ['bella', 'selina', 'aria', 'monica', 'nicole', 'lemon'];
+const PINNED = ['bella', 'lemon', 'selina', 'aria', 'monica', 'nicole'];
 
 girls.sort((a, b) => {
   const ai = PINNED.indexOf(a.id);
